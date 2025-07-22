@@ -1,0 +1,25 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: gsreis-cluster
+  region: us-east-2
+
+vpc:
+  id: vpc-0123456789abcdef0 
+  subnets:
+    public:
+      us-east-2a:
+        id: subnet-0aaaaaaaaaaaaaaa1
+      us-east-2b:
+        id: subnet-0bbbbbbbbbbbbbbb2
+
+managedNodeGroups:
+  - name: public-nodes
+    instanceType: t3.micro
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    subnets:
+      - subnet-0aaaaaaaaaaaaaaa1
+      - subnet-0bbbbbbbbbbbbbbb2
